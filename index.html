@@ -1,0 +1,482 @@
+<title>H&Y Marketing</title>
+<meta name="claude:search" content="One-page introduction site for H&Y, a small marketing, sales and web team led by Youssef Ehab Hassan with Anas Ramadan as assistant leader. Dark premium look with gold and cyan accents, Arabic and English toggle, a full profile section for each leader with a link to his CV, services, work process, figures taken from the CVs and contact details. Resembles an agency or team portfolio page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+/* Layout: dark editorial portfolio. Hero with giant monogram, then one full-width profile band per leader (photo + CV link under it), then figures, services, process, contact. */
+:root{
+  --ink:#070B14;
+  --panel:#0D1322;
+  --panel-2:#111A2E;
+  --line:rgba(255,255,255,.10);
+  --text:#EEF1F7;
+  --muted:#A3ACC0;
+  --gold:#E9B44C;
+  --cyan:#5CD6E6;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.25}
+p{margin:0}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sec h2{font-size:clamp(1.9rem,4.2vw,3.2rem);margin-top:14px}
+.lead{color:var(--muted);max-width:62ch;margin-top:18px;font-size:1.05rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,11,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.5rem;letter-spacing:.02em;direction:ltr}
+.logo i{font-style:normal;color:var(--gold)}
+.nav{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:11px 22px;font-weight:600;font-size:.95rem;border:1px solid var(--line);cursor:pointer;font-family:var(--f-body);background:transparent;color:var(--text);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.btn.gold{background:var(--gold);color:#1A1203;border-color:var(--gold)}
+.btn.gold:hover{background:#F3C46A}
+.btn.cyan{background:var(--cyan);color:#04191D;border-color:var(--cyan)}
+.btn.cyan:hover{background:#7FE3F0}
+.lang{padding:8px 16px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(56px,8vw,110px) clamp(48px,7vw,90px);background:
+  radial-gradient(800px 480px at 12% -10%,rgba(233,180,76,.20),transparent 65%),
+  radial-gradient(760px 520px at 100% 100%,rgba(92,214,230,.16),transparent 65%),var(--ink)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 85%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.4rem);font-weight:700;margin-top:20px;line-height:1.2}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),#FFE3A3 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:1.12rem;margin-top:24px;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.mono-big{direction:ltr;text-align:center;font-family:var(--f-display);font-weight:700;font-size:clamp(7rem,19vw,15rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(233,180,76,.75);position:relative;animation:drift 9s ease-in-out infinite alternate}
+.mono-big span{color:var(--cyan);-webkit-text-stroke:0;opacity:.95;font-weight:400;padding-inline:.04em}
+.mono-cap{direction:ltr;text-align:center;margin-top:22px;color:var(--muted)}
+@keyframes drift{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.strip{margin-top:clamp(40px,6vw,72px);position:relative;z-index:1}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.strip div.c{padding:22px 18px;border-inline-start:1px solid var(--line)}
+.strip div.c:first-child{border-inline-start:0}
+.strip b{display:block;font-family:var(--f-display);font-size:1.1rem;color:var(--text)}
+.strip span{color:var(--muted);font-size:.93rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px;align-items:start}
+.about-grid p{color:var(--muted);font-size:1.05rem}
+.about-grid p+p{margin-top:16px}
+.pillars{display:grid;gap:14px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.pillar .mono{grid-row:span 2;color:var(--gold);align-self:start;padding-top:6px}
+.pillar h3{font-size:1.12rem}
+.pillar p{font-size:.97rem;color:var(--muted)}
+
+/* profiles */
+.profile{position:relative;padding-block:clamp(56px,8vw,100px);border-top:1px solid var(--line)}
+.profile.y{--ac:var(--gold);background:linear-gradient(180deg,rgba(233,180,76,.06),transparent 40%),var(--ink)}
+.profile.a{--ac:var(--cyan);background:linear-gradient(180deg,rgba(92,214,230,.06),transparent 40%),var(--panel)}
+.profile .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.profile.a .photo{order:2}
+.photo{min-width:0}
+.stage{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:var(--panel)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.stage.ypos img{object-position:50% 30%}
+.stage.apos img{object-position:50% 28%}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.0) 45%,rgba(7,11,20,.55) 72%,rgba(7,11,20,.92) 100%);pointer-events:none}
+.stage .nm{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:22px 24px 24px}
+.stage .nm b{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.stage .nm span{display:block;margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);direction:ltr;text-align:start}
+.stage .badge{position:absolute;z-index:2;inset-inline-start:16px;top:16px;background:rgba(7,11,20,.78);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);border-radius:999px;padding:7px 14px;color:var(--ac)}
+.cvlink{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);transition:transform .2s,background .2s}
+.cvlink:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.cvlink b{display:block;font-family:var(--f-display);font-size:1.02rem}
+.cvlink small{color:var(--muted);font-size:.85rem}
+.cvlink .go{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;color:var(--ac);white-space:nowrap}
+.info{min-width:0}
+.role{display:inline-block;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac);border-radius:999px;padding:5px 16px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.info h2{font-size:clamp(2.2rem,5vw,3.7rem);margin-top:18px;line-height:1.1}
+.info .title{color:var(--ac);font-family:var(--f-display);font-size:1.1rem;margin-top:10px}
+.info .bio{color:var(--muted);margin-top:22px;font-size:1.05rem;max-width:60ch}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.blk{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.blk.full{grid-column:1/-1}
+.blk h4{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ac);font-weight:500;margin-bottom:10px}
+.blk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.96rem}
+.blk li{padding-inline-start:16px;position:relative;color:var(--text)}
+.blk li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.blk li small{display:block;color:var(--muted);font-size:.88rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.88rem;color:var(--text);background:rgba(255,255,255,.03);direction:ltr}
+.mini{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:var(--muted);font-size:.93rem}
+.mini a{color:var(--ac);direction:ltr;border-bottom:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.mini a:hover{border-bottom-color:var(--ac)}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px;min-width:0}
+.fig b{display:block;direction:ltr;text-align:start;font-family:var(--f-display);font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;font-weight:700;background:linear-gradient(100deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.fig p{margin-top:12px;color:var(--muted);font-size:.97rem}
+.fig .who{display:block;margin-top:10px;color:var(--muted);opacity:.75}
+.targets{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.targets h3{padding:20px 24px;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:1.1fr 1.6fr 1.3fr;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);align-items:center}
+.tr:last-child{border-bottom:0}
+.tr b{font-family:var(--f-display)}
+.tr span{color:var(--muted);font-size:.95rem}
+.tr em{font-style:normal;color:var(--gold);font-size:.92rem}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:transform .25s,border-color .25s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(233,180,76,.5)}
+.card .mono{color:var(--cyan)}
+.card h3{font-size:1.25rem;margin-top:14px}
+.card p{color:var(--muted);margin-top:10px;font-size:.98rem}
+
+/* focus */
+.focus{background:linear-gradient(180deg,var(--panel),var(--ink));border-top:1px solid var(--line)}
+.fcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.fcard{border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.03);min-width:0}
+.fcard .mono{color:var(--gold)}
+.fcard h3{font-size:1.1rem;margin-top:12px}
+.fcard p{color:var(--muted);font-size:.94rem;margin-top:8px}
+.fwho{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fwho span{border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:.92rem}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:44px;counter-reset:s}
+.step{padding:0 18px 0 0;position:relative;min-width:0}
+[dir="rtl"] .step,html[dir="rtl"] .step{padding:0 0 0 18px}
+.step::before{content:"";display:block;height:1px;background:var(--line);margin-bottom:26px}
+.step .n{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1A1203;font-family:var(--f-display);font-weight:700;margin-top:-48px;margin-bottom:16px}
+.step h3{font-size:1.15rem}
+.step p{color:var(--muted);font-size:.94rem;margin-top:8px}
+.pledge{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.pledge div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03);min-width:0}
+.pledge b{font-family:var(--f-display);display:block;color:var(--gold);margin-bottom:6px}
+.pledge span{color:var(--muted);font-size:.93rem}
+
+/* contact */
+.contact{background:radial-gradient(700px 400px at 90% 0%,rgba(233,180,76,.16),transparent 65%),var(--panel);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(2rem,5vw,3.6rem)}
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+.cline{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
+.cline small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.cline .v{direction:ltr;text-align:start;font-family:var(--f-display);font-size:clamp(1.05rem,2.6vw,1.5rem);margin-top:6px;overflow-wrap:anywhere;user-select:all}
+.cline button{margin-top:12px}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+@media (max-width:980px){
+  .hero .wrap,.about-grid,.profile .wrap,.cbox{grid-template-columns:1fr}
+  .profile.a .photo{order:0}
+  .svc,.figs,.fcards{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr;gap:26px}
+  .step{padding:0!important;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+  .step::before{display:none}
+  .step .n{margin:0;grid-row:span 2}
+  .pledge{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  .mono-big{font-size:clamp(6rem,30vw,11rem)}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .svc,.figs,.blocks,.pledge,.fcards{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr}
+  .strip div.c{border-inline-start:0;border-top:1px solid var(--line)}
+  .strip div.c:first-child{border-top:0}
+  .tr{grid-template-columns:1fr;gap:4px}
+  .cta .btn{flex:1 1 100%}
+  .top .btn.gold{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="H&Y">H<i>&amp;</i>Y</a>
+    <nav class="nav">
+      <a href="#about" data-en="About us">من نحن</a>
+      <a href="#focus" data-en="Our focus">تخصصنا</a>
+      <a href="#yousef" data-en="Leader">القائد</a>
+      <a href="#anas" data-en="Assistant leader">مساعد القائد</a>
+      <a href="#numbers" data-en="Figures">بالأرقام</a>
+      <a href="#services" data-en="Services">الخدمات</a>
+      <a href="#process" data-en="Process">مراحل العمل</a>
+    </nav>
+    <div class="actions">
+      <button class="btn lang" id="lang" type="button" aria-label="Language">EN</button>
+      <a class="btn gold" href="#contact" data-en="Contact us">تواصل معنا</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="rise">
+      <div class="eyebrow"><span data-en="Marketing · Sales · Technology">تسويق · مبيعات · تقنية</span></div>
+      <h1 data-en="We build growth for your brand, <em>from the first message to the final sale.</em>">نصنع النمو لعلامتكم، <em>من أول رسالة إلى آخر عملية بيع.</em></h1>
+      <p class="sub" data-en="H&Y combines field sales experience and paid advertising with the ability to build websites and systems in-house. Led by Youssef Ehab Hassan, with Anas Ramadan as assistant leader.">فريق H&amp;Y يجمع بين خبرة البيع الميداني والإعلانات الممولة، وقدرة على بناء المواقع والأنظمة بأيدينا. يقوده يوسف إيهاب حسن، ويعاونه أنس رمضان.</p>
+      <div class="cta">
+        <a class="btn gold" href="#yousef" data-en="Meet the team">تعرّف على الفريق</a>
+        <a class="btn" href="#contact" data-en="Start a conversation">ابدأ الحديث معنا</a>
+      </div>
+    </div>
+    <div class="rise" style="animation-delay:.15s">
+      <div class="mono-big" aria-hidden="true">H<span>&amp;</span>Y</div>
+      <div class="mono-cap mono">Marketing team</div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="wrap">
+      <div class="c"><b data-en="Field and phone sales">بيع ميداني وهاتفي</b><span data-en="B2B and B2C, lead generation, deal closing">B2B وB2C، توليد عملاء، وإغلاق الصفقات</span></div>
+      <div class="c"><b data-en="Paid advertising">إعلانات ممولة</b><span data-en="Facebook, Instagram and Google Ads">فيسبوك وإنستجرام وجوجل</span></div>
+      <div class="c"><b data-en="Built in-house">تقنية من داخل الفريق</b><span data-en="Websites, web apps and databases">مواقع وتطبيقات ويب وقواعد بيانات</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="About us">من نحن</span></div>
+    <h2 data-en="A marketing team that starts in the field and ends in measurable results.">فريق تسويق يبدأ من الميدان وينتهي بنتيجة قابلة للقياس.</h2>
+    <div class="about-grid">
+      <div>
+        <p data-en="H&Y is a young marketing team built on a simple idea: good marketing starts with understanding the customer where they are, and ends with a result you can measure. Youssef Ehab Hassan leads the team with experience in direct selling, paid ads and customer service. Anas Ramadan shares the supervision of targets and sales and leads the technical side: websites, systems and databases.">H&amp;Y فريق تسويق شاب يقوم على فكرة بسيطة: التسويق الجيد يبدأ بفهم العميل في مكانه، وينتهي بنتيجة يمكنكم قياسها. يقود الفريق يوسف إيهاب حسن بخبرة في البيع المباشر والإعلانات الممولة وخدمة العملاء، ويشاركه أنس رمضان الإشراف على الأهداف والمبيعات ويتولى الجانب التقني من مواقع وأنظمة وقواعد بيانات.</p>
+        <p data-en="We work in numbers: a clear plan, fast execution, and regular reports that show what worked and what we will change next.">نعمل بلغة الأرقام: خطة واضحة، وتنفيذ سريع، وتقارير دورية تعرض ما نجح وما سنغيره في الخطوة التالية.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="mono">Field</span><h3 data-en="Sales on the ground">البيع على الأرض</h3><p data-en="Company visits, cold calls, quotations, negotiation and customer relationship management.">زيارات الشركات، المكالمات المباشرة، عروض الأسعار، التفاوض، وإدارة علاقات العملاء.</p></div>
+        <div class="pillar"><span class="mono">Ads</span><h3 data-en="Advertising with a plan">إعلان بخطة</h3><p data-en="Campaigns on Facebook, Instagram and Google, backed by market research and competitor analysis.">حملات على فيسبوك وإنستجرام وجوجل، مبنية على أبحاث السوق وتحليل المنافسين.</p></div>
+        <div class="pillar"><span class="mono">Tech</span><h3 data-en="Technology without a middleman">تقنية بلا وسيط</h3><p data-en="Websites, landing pages and database-driven systems built by the team itself.">مواقع وصفحات هبوط وأنظمة على قواعد بيانات، يبنيها الفريق بنفسه.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec focus" id="focus">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="Our focus">تخصصنا</span></div>
+    <h2 data-en="We market software companies and programming academies.">نسوّق لشركات البرمجة والأكاديميات التعليمية.</h2>
+    <p class="lead" data-en="We know this field from the inside: Youssef has sold software and apps to businesses and individuals, and Anas chairs the board of a programming academy and builds technical products himself.">نعرف هذا المجال من الداخل: يوسف باع برمجيات وتطبيقات لشركات وأفراد، وأنس يرأس مجلس إدارة أكاديمية برمجة ويبني المنتجات التقنية بنفسه.</p>
+    <div class="fcards">
+      <div class="fcard"><span class="mono">Leads</span><h3 data-en="Enrollments and leads">تسجيلات وعملاء محتملون</h3><p data-en="Campaigns built to bring students, parents and companies who are ready to ask.">حملات تجلب الطلاب وأولياء الأمور والشركات الجاهزين للسؤال والتسجيل.</p></div>
+      <div class="fcard"><span class="mono">Pages</span><h3 data-en="Landing and sign-up pages">صفحات هبوط ونماذج تسجيل</h3><p data-en="Clear pages for each course or product, built by our own developer.">صفحة واضحة لكل دورة أو منتج، يبنيها مطوّر الفريق نفسه.</p></div>
+      <div class="fcard"><span class="mono">Follow-up</span><h3 data-en="Follow-up until they join">متابعة حتى الانضمام</h3><p data-en="Calls and WhatsApp messages to every interested person, tracked in one sheet.">مكالمات ورسائل واتساب لكل مهتم، مسجلة ومتابعة في جدول واحد.</p></div>
+      <div class="fcard"><span class="mono">Content</span><h3 data-en="Content that explains value">محتوى يشرح القيمة</h3><p data-en="Course outlines, product demos and results presented in a way people understand.">شرح المناهج والمنتجات والنتائج بأسلوب يفهمه الناس.</p></div>
+    </div>
+    <div class="fwho"><span data-en="Software companies">شركات البرمجة</span><span data-en="Programming academies">أكاديميات البرمجة</span><span data-en="Training centers">مراكز التدريب</span></div>
+  </div>
+</section>
+
+<section class="profile y" id="yousef">
+  <div class="wrap">
+    <div class="photo">
+      <div class="stage ypos">
+        <img src="img/yousef.jpg" alt="Youssef Ehab Hassan" width="960" height="1280">
+        <span class="badge mono" data-en="Team leader">قائد الفريق</span>
+        <div class="nm"><b data-en="YOUSSEF">يوسف</b><span>Youssef Ehab Hassan</span></div>
+      </div>
+      <a class="cvlink" href="cv/Youssef-Ehab-Hassan-CV.pdf" target="_blank" rel="noopener">
+        <span><b data-en="Youssef's CV">السيرة الذاتية ليوسف</b><small data-en="Open the full CV (PDF)">افتح السيرة الذاتية كاملة (PDF)</small></span>
+        <span class="go">PDF ↗</span>
+      </a>
+    </div>
+    <div class="info">
+      <span class="role" data-en="Team leader">قائد الفريق</span>
+      <h2>Youssef Ehab Hassan</h2>
+      <div class="title" data-en="Sales · Business development · Digital marketing">مبيعات · تطوير أعمال · تسويق رقمي</div>
+      <p class="bio" data-en="Founder and manager of H&Y Accessories, which sells in store and online through WhatsApp, Facebook and Instagram, with paid campaigns he runs himself. He has sold software solutions door to door and by phone for software companies, and worked as a digital marketer with an agency on Facebook and Google Ads.">مؤسس ومدير مشروع H&amp;Y Accessories الذي يبيع من المحل وأونلاين عبر واتساب وفيسبوك وإنستجرام، ويدير حملاته الممولة بنفسه. باع حلولًا برمجية ميدانيًا وهاتفيًا لشركات برمجيات، وعمل مسوّقًا رقميًا في وكالة على إعلانات فيسبوك وجوجل.</p>
+      <div class="blocks">
+        <div class="blk full"><h4 data-en="Marketing and sales experience">الخبرة في التسويق والمبيعات</h4>
+          <ul>
+            <li><span data-en="H&Y Accessories — founder, runs ads and sales">H&amp;Y Accessories — المؤسس، يدير الإعلانات والمبيعات</span><small data-en="Sells through WhatsApp, Facebook and Instagram with paid campaigns. Monthly target EGP 20,000, exceeded in several months">يبيع عبر واتساب وفيسبوك وإنستجرام بحملات ممولة. هدف شهري 20,000 جنيه، تم تجاوزه في عدة شهور</small></li>
+            <li><span data-en="Double M — digital marketer">Double M — مسوّق رقمي</span><small data-en="Facebook Ads, Google Ads, marketing plans, market research and competitor analysis">فيسبوك ادز وجوجل ادز، وخطط تسويق، وأبحاث السوق، وتحليل المنافسين</small></li>
+            <li><span data-en="ALOHADOT — telesales and outdoor sales">ALOHADOT — مبيعات هاتفية وميدانية</span><small data-en="Promoted software solutions and the Dotchat app to individuals and businesses">ترويج حلول برمجية وتطبيق Dotchat للأفراد والشركات</small></li>
+            <li><span data-en="Techova — outdoor sales">Techova — مبيعات ميدانية</span><small data-en="Websites, business systems and an app for car showrooms">مواقع وأنظمة أعمال وتطبيق لمعارض السيارات</small></li>
+          </ul>
+        </div>
+        <div class="blk"><h4 data-en="Skills">المهارات</h4>
+          <div class="tags"><span>Facebook Ads</span><span>Google Ads</span><span>Lead Generation</span><span>B2B &amp; B2C Sales</span><span>Cold Calling</span><span>Negotiation</span><span>Market Research</span><span>Competitor Analysis</span></div>
+        </div>
+        <div class="blk"><h4 data-en="Training">التدريب</h4>
+          <ul>
+            <li data-en="Two-month sales training, Tech Pioneers">تدريب مبيعات لمدة شهرين، Tech Pioneers</li>
+            <li data-en="Soft skills: communication, negotiation, customer service, Wadhwani Foundation">مهارات شخصية: تواصل وتفاوض وخدمة عملاء، Wadhwani Foundation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mini">
+        <a href="https://linkedin.com/in/youssef-ahab-805bb8323/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Youssefehab0" target="_blank" rel="noopener">GitHub</a>
+        <span dir="ltr">+20 101 479 0475</span>
+        <span dir="ltr">youssef.0523029@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="profile a" id="anas">
+  <div class="wrap">
+    <div class="photo">
+      <div class="stage apos">
+        <img src="img/anas.jpg" alt="Anas Ramadan" width="960" height="1280">
+        <span class="badge mono" data-en="Assistant leader">مساعد القائد</span>
+        <div class="nm"><b data-en="ANAS">أنس</b><span>Anas Ramadan</span></div>
+      </div>
+      <a class="cvlink" href="cv/Anas-Ramadan-CV.pdf" target="_blank" rel="noopener">
+        <span><b data-en="Anas's CV">السيرة الذاتية لأنس</b><small data-en="Open the full CV (PDF)">افتح السيرة الذاتية كاملة (PDF)</small></span>
+        <span class="go">PDF ↗</span>
+      </a>
+    </div>
+    <div class="info">
+      <span class="role" data-en="Assistant leader">مساعد القائد</span>
+      <h2>Anas Ramadan</h2>
+      <div class="title" data-en="Technical lead · Targets and sales supervision">المسؤول التقني · الإشراف على الأهداف والمبيعات</div>
+      <p class="bio" data-en="Anas is an engineer who works on both sides of the team. In H&Y he supervises targets and sales together with Youssef and follows up the team day to day, and he is the technical lead who builds the websites, systems and databases. He chairs the board of Syntax Code Academy, where he leads teams in front-end, back-end, databases and embedded systems.">مهندس يعمل على الجانبين داخل الفريق. في H&amp;Y يشرف مع يوسف على الأهداف والمبيعات ويتابع الفريق يوميًا، وهو المسؤول التقني الذي يبني المواقع والأنظمة وقواعد البيانات. يرأس مجلس إدارة Syntax Code Academy ويقود فيها فرقًا في الواجهات والخلفية وقواعد البيانات والأنظمة المدمجة.</p>
+      <div class="blocks">
+        <div class="blk full"><h4 data-en="Role in H&Y">دوره في H&amp;Y</h4>
+          <ul>
+            <li data-en="Supervises targets and sales with Youssef: sets each member's share of the target and tracks it against results">يشرف مع يوسف على الأهداف والمبيعات: يحدد نصيب كل عضو من الهدف ويتابعه مقابل النتائج</li>
+            <li data-en="Follows daily execution, deadlines and quality of work across the team, and steps in for the leader when needed">يتابع التنفيذ اليومي والمواعيد وجودة العمل في الفريق، وينوب عن القائد عند الحاجة</li>
+            <li data-en="Technical lead: websites, landing pages, tracking and databases">المسؤول التقني: المواقع وصفحات الهبوط والتتبع وقواعد البيانات</li>
+            <li data-en="Prepares performance reports for the leader and the client">يعد تقارير الأداء للقائد وللعميل</li>
+          </ul>
+        </div>
+        <div class="blk full"><h4 data-en="Marketing experience">الخبرة في التسويق</h4>
+          <ul>
+            <li><span data-en="Syntax Code Academy — chairman of the board">Syntax Code Academy — رئيس مجلس الإدارة</span><small data-en="Markets the academy while leading its front-end, back-end, database and embedded systems teams">يتولى تسويق الأكاديمية إلى جانب قيادة فرقها في الواجهات والخلفية وقواعد البيانات والأنظمة المدمجة</small></li>
+            <li><span data-en="Freelance developer">مطوّر حر</span><small data-en="Markets his own programming services and builds websites and technical solutions for clients">يسوّق لخدماته البرمجية بنفسه، ويبني مواقع وحلولًا تقنية للعملاء</small></li>
+            <li><span data-en="AEnRI Summer Training Portal">بوابة التدريب الصيفي AEnRI</span><small data-en="Built the sign-up portal for the Agricultural Engineering Research Institute and markets it">بنى بوابة التسجيل لمعهد بحوث الهندسة الزراعية ويتولى تسويقها</small></li>
+            <li><span>EduSphere</span><small data-en="Built the student project collaboration platform, deployed on GitHub and Vercel, and markets it">بنى منصة تعاون الطلاب في المشروعات، المنشورة على GitHub وVercel، ويتولى تسويقها</small></li>
+          </ul>
+        </div>
+        <div class="blk"><h4 data-en="Skills">المهارات</h4>
+          <div class="tags"><span>Landing Pages</span><span>HTML / CSS / JS</span><span>Figma</span><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>NotebookLM</span><span>Napkin AI</span><span>Tripo AI</span></div>
+        </div>
+      </div>
+      <div class="mini">
+        <a href="https://github.com/anasramadan555500000-stack" target="_blank" rel="noopener">GitHub</a>
+        <span dir="ltr">01121313399</span>
+        <span dir="ltr">anasramadan555500000@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="In numbers">بالأرقام</span></div>
+    <h2 data-en="Figures taken straight from our CVs.">أرقام مأخوذة كما وردت في سيرتينا الذاتية.</h2>
+    <p class="lead" data-en="Every figure below is written in one of the two CVs linked above, or added up from them, and you are welcome to verify any of it.">كل رقم هنا مكتوب في إحدى السيرتين المرفقتين أو محسوب بجمع ما فيهما، ويسعدنا أن تتحققوا من أي منها.</p>
+    <div class="figs">
+      <div class="fig"><b>4</b><p data-en="sales and advertising channels in use: WhatsApp, Facebook, Instagram and Google Ads">قنوات بيع وإعلان نعمل عليها: واتساب وفيسبوك وإنستجرام وجوجل ادز</p><span class="who mono">Youssef</span></div>
+      <div class="fig"><b>3</b><p data-en="companies in software sales and digital marketing: ALOHADOT, Techova and Double M">شركات في مبيعات البرمجيات والتسويق الرقمي: ALOHADOT وTechova وDouble M</p><span class="who mono">Youssef</span></div>
+      <div class="fig"><b>4</b><p data-en="specialist teams led at Syntax Code Academy: front-end, back-end, database, embedded">فرق متخصصة يقودها في Syntax Code Academy: واجهات، خلفية، قواعد بيانات، أنظمة مدمجة</p><span class="who mono">Anas</span></div>
+      <div class="fig"><b>8+</b><p data-en="technical projects built or in development, including web platforms">مشروعات تقنية منفذة أو قيد التنفيذ، منها منصات ويب</p><span class="who mono">Anas</span></div>
+    </div>
+    <div class="targets">
+      <h3 data-en="Monthly targets Youssef has worked toward">أهداف شهرية عمل يوسف على تحقيقها</h3>
+      <div class="tr"><b>H&amp;Y Accessories</b><span data-en="EGP 20,000 in monthly sales">20,000 جنيه مبيعات شهرية</span><em data-en="Exceeded in several months">تم تجاوزه في عدة شهور</em></div>
+      <div class="tr"><b>ALOHADOT</b><span data-en="EGP 40,000 in sales and 1,000 app downloads">40,000 جنيه مبيعات و1,000 تحميل للتطبيق</span><em data-en="Frequently achieved">تحققت في كثير من الشهور</em></div>
+      <div class="tr"><b>Techova</b><span data-en="200 car showrooms adopting the app and EGP 20,000 in software sales">200 معرض سيارات يعتمد التطبيق و20,000 جنيه مبيعات برمجيات</span><em data-en="Monthly target">هدف شهري</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="Services">الخدمات</span></div>
+    <h2 data-en="Everything your brand needs to be found, trusted and chosen.">كل ما تحتاجه علامتكم لتُرى وتُوثق ويقع عليها الاختيار.</h2>
+    <div class="svc">
+      <div class="card"><span class="mono">Strategy</span><h3 data-en="Marketing strategy">استراتيجية التسويق</h3><p data-en="Market research, competitor analysis, positioning and a plan with goals you can measure.">أبحاث سوق، تحليل منافسين، تحديد التموضع، وخطة بأهداف قابلة للقياس.</p></div>
+      <div class="card"><span class="mono">Ads</span><h3 data-en="Paid campaigns">الحملات الإعلانية الممولة</h3><p data-en="Planning, launching and optimizing ads on Facebook, Instagram and Google.">تخطيط وإطلاق وتحسين الإعلانات على فيسبوك وإنستجرام وجوجل.</p></div>
+      <div class="card"><span class="mono">Social</span><h3 data-en="Social media management">إدارة السوشيال ميديا</h3><p data-en="Content calendar, posting, replies on WhatsApp and messengers, and community care.">جدول محتوى، نشر، ردود على واتساب والرسائل، ورعاية المجتمع حول العلامة.</p></div>
+      <div class="card"><span class="mono">Sales</span><h3 data-en="Lead generation and sales">توليد العملاء والمبيعات</h3><p data-en="Cold calling, direct outreach, quotations, follow-up and deal closing.">اتصال مباشر، وتواصل مع العملاء المحتملين، وعروض أسعار، ومتابعة، وإغلاق صفقات.</p></div>
+      <div class="card"><span class="mono">Web</span><h3 data-en="Websites and landing pages">المواقع وصفحات الهبوط</h3><p data-en="Fast, responsive pages built by the team, connected to forms and databases.">صفحات سريعة ومتجاوبة يبنيها الفريق، ومربوطة بنماذج وقواعد بيانات.</p></div>
+      <div class="card"><span class="mono">Data</span><h3 data-en="Tracking and reporting">المتابعة والتقارير</h3><p data-en="Lead and follow-up tracking in Excel or custom dashboards, with regular clear reports.">تتبع العملاء والمتابعات في Excel أو لوحات مخصصة، وتقارير دورية واضحة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="How we work">مراحل العمل</span></div>
+    <h2 data-en="Five steps from first meeting to steady growth.">خمس خطوات من أول لقاء إلى نمو مستمر.</h2>
+    <div class="proc">
+      <div class="step"><div class="n">1</div><h3 data-en="Discover">الاستكشاف</h3><p data-en="We learn your business, customers and competitors through market research.">نفهم نشاطكم وعملاءكم ومنافسيكم عبر أبحاث السوق.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-en="Plan">التخطيط</h3><p data-en="Measurable goals, channels, budget and a timeline you approve.">أهداف قابلة للقياس، وقنوات، وميزانية، وجدول زمني تعتمدونه.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-en="Build">البناء</h3><p data-en="Content, ads, landing pages and the tracking that connects them.">المحتوى والإعلانات وصفحات الهبوط، وأنظمة التتبع التي تربط بينها.</p></div>
+      <div class="step"><div class="n">4</div><h3 data-en="Launch">الإطلاق</h3><p data-en="Campaigns go live and we start talking to prospects directly.">تنطلق الحملات ونبدأ التواصل المباشر مع العملاء المحتملين.</p></div>
+      <div class="step"><div class="n">5</div><h3 data-en="Measure and grow">القياس والتطوير</h3><p data-en="Regular reports, testing, and changes to whatever is not working.">تقارير دورية، واختبار، وتعديل كل ما لا يحقق المطلوب.</p></div>
+    </div>
+    <div class="pledge">
+      <div><b data-en="One point of contact">نقطة اتصال واحدة</b><span data-en="You always know who to ask.">تعرفون دائمًا من تسألون.</span></div>
+      <div><b data-en="Clear reports">تقارير واضحة</b><span data-en="What we did, what it cost, what it returned.">ما نفذناه، وكلفته، وعائده.</span></div>
+      <div><b data-en="Open numbers">أرقام معلنة</b><span data-en="Spending and results shared with you.">الإنفاق والنتائج مشتركة معكم.</span></div>
+      <div><b data-en="Fast replies">رد سريع</b><span data-en="Messages and calls answered promptly.">الرسائل والمكالمات يُرد عليها بسرعة.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="Contact us">تواصل معنا</span></div>
+    <h2 data-en="Let's talk about your next growth chapter.">لنتحدث عن فصلكم القادم من النمو.</h2>
+    <p class="lead" data-en="Send us a message and we will reply with a first idea tailored to your business.">راسلونا وسنرد عليكم بفكرة أولية مناسبة لنشاطكم.</p>
+    <div class="cta"><a class="btn gold" href="https://wa.me/201014790475" target="_blank" rel="noopener" data-en="Message us on WhatsApp">راسلونا على واتساب</a></div>
+    <div class="cbox">
+      <div class="cline"><small data-en="Team phone">هاتف الفريق</small><div class="v">+20 101 479 0475</div><button class="btn" type="button" data-copy="+20 101 479 0475" data-en="Copy">نسخ</button></div>
+      <div class="cline"><small data-en="Youssef Ehab Hassan, leader">يوسف إيهاب حسن، القائد</small><div class="v">youssef.0523029@gmail.com</div><button class="btn" type="button" data-copy="youssef.0523029@gmail.com" data-en="Copy">نسخ</button></div>
+      <div class="cline"><small data-en="Anas Ramadan, assistant leader">أنس رمضان، مساعد القائد</small><div class="v">anasramadan555500000@gmail.com</div><button class="btn" type="button" data-copy="anasramadan555500000@gmail.com" data-en="Copy">نسخ</button></div>
+      <div class="cline"><small data-en="Anas, phone">أنس، هاتف</small><div class="v">01121313399</div><button class="btn" type="button" data-copy="01121313399" data-en="Copy">نسخ</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>H&amp;Y Marketing</span><span data-en="Youssef Ehab Hassan · Anas Ramadan">يوسف إيهاب حسن · أنس رمضان</span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, ar=[], i, els=document.querySelectorAll("[data-en]");
+  for(i=0;i<els.length;i++){ ar[i]=els[i].innerHTML; }
+  var cur="ar";
+  function setLang(l){
+    cur=l;
+    root.setAttribute("lang",l); root.setAttribute("dir",l==="ar"?"rtl":"ltr");
+    for(var k=0;k<els.length;k++){ els[k].innerHTML = l==="ar" ? ar[k] : els[k].getAttribute("data-en"); }
+    document.getElementById("lang").textContent = l==="ar" ? "EN" : "عربي";
+    try{ localStorage.setItem("hy-lang",l); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem("hy-lang"); }catch(e){}
+  setLang(saved==="en"?"en":"ar");
+  document.getElementById("lang").addEventListener("click",function(){ setLang(cur==="ar"?"en":"ar"); });
+  var cps=document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(cps,function(b){
+    b.addEventListener("click",function(){
+      var t=b.getAttribute("data-copy"), orig=b.innerHTML;
+      function done(){ b.textContent = cur==="ar"?"تم النسخ":"Copied"; setTimeout(function(){ b.innerHTML=orig; },1400); }
+      try{ navigator.clipboard.writeText(t).then(done,function(){}); }catch(e){}
+    });
+  });
+})();
+</script>
